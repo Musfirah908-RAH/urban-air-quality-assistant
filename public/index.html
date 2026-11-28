@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Air Quality Assistant — Winter Smog &amp; Clean Air Guide</title>
+  <meta name="description" content="Tailored low-emission daily routines, indoor air quality hacks, and sustainable alternatives for families and communities facing winter smog and urban air pollution.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">PromptWars Challenge 6 • Community Resilience</p>
+          <h1>Urban Air Quality Assistant</h1>
+        </div>
+      </div>
+
+      <div class="header-status" id="engine-status-pill" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="engine-status-text">Demo / Fallback Mode</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <section class="intro-banner" aria-label="About this assistant">
+      <p>
+        Build a practical, low-emission action plan for winter smog and urban air pollution.
+        Launch a severe winter smog scenario or customize your city, household profile, and AQI level
+        to see safe ventilation timing, indoor protection hacks, sustainable habits, and why each step helps.
+      </p>
+      <div class="scenario-bar" id="scenario-presets" role="group" aria-label="Severe Winter Smog quick scenarios">
+        <span class="scenario-label">Quick Scenarios:</span>
+        <button
+          type="button"
+          class="scenario-btn"
+          data-scenario="severe-smog-family"
+          data-location="Lahore"
+          data-profile="family"
+          data-severity="severe"
+          data-sensitive="true"
+          aria-pressed="false"
+        >
+          Severe Winter Smog — Family (AQI 250–400+)
+        </button>
+        <button
+          type="button"
+          class="scenario-btn"
+          data-scenario="severe-smog-commuter"
+          data-location="Delhi"
+          data-profile="commuter"
+          data-severity="severe"
+          data-sensitive="true"
+          aria-pressed="false"
+        >
+          Severe Winter Smog — Commuter (AQI 250–400+)
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="controls-panel" aria-labelledby="config-heading">
+        <div class="panel-card">
+          <h2 id="config-heading">Customize Your Plan</h2>
+          <form id="assistant-form" novalidate>
+            <!-- 1. Location -->
+            <div class="form-group">
+              <label for="location-input" class="group-label">
+                1. City or Neighborhood
+              </label>
+              <p class="field-hint" id="location-hint">
+                Pick a city preset or enter your own neighborhood (e.g., “Gulberg, Lahore” or “South Delhi”).
+              </p>
+
+              <div class="preset-chips" id="city-presets" role="group" aria-label="Quick city presets">
+                <button type="button" class="chip-btn" data-city="Lahore" aria-pressed="true">Lahore</button>
+                <button type="button" class="chip-btn" data-city="Delhi" aria-pressed="false">Delhi</button>
+                <button type="button" class="chip-btn" data-city="Beijing" aria-pressed="false">Beijing</button>
+                <button type="button" class="chip-btn" data-city="Los Angeles" aria-pressed="false">Los Angeles</button>
+                <button type="button" class="chip-btn" data-city="London" aria-pressed="false">London</button>
+                <button type="button" class="chip-btn" data-city="Mexico City" aria-pressed="false">Mexico City</button>
+              </div>
+
+              <input
+                type="text"
+                id="location-input"
+                name="location"
+                class="text-input"
+                value="Lahore"
+                maxlength="120"
+                required
+                aria-describedby="location-hint location-error"
+                placeholder="Enter city or neighborhood…"
+              >
+              <p id="location-error" class="error-text" role="alert" hidden></p>
+            </div>
+
+            <!-- 2. Household / Lifestyle Profile -->
+            <fieldset class="form-group">
+              <legend class="group-label">2. Household / Lifestyle Profile</legend>
+              <div class="option-grid" id="profile-options">
+                <label class="radio-card">
+                  <input type="radio" name="profile" value="family" checked>
+                  <span class="radio-card-body">
+                    <span class="radio-title">Family (Children / Elderly)</span>
+                    <span class="radio-desc">Kids, school runs, or older adults at home.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="profile" value="commuter">
+                  <span class="radio-card-body">
+                    <span class="radio-title">Daily Commuter</span>
+                    <span class="radio-desc">Transit, walking, cycling, or peak-hour driving.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="profile" value="wfh">
+                  <span class="radio-card-body">
+                    <span class="radio-title">Work-from-Home</span>
+                    <span class="radio-desc">Long indoor hours, home cooking &amp; desk airflow.</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="profile" value="outdoor">
+                  <span class="radio-card-body">
+                    <span class="radio-title">Outdoor Exercise / Active</span>
+                    <span class="radio-desc">Runners, walkers, or outdoor workers.</span>
+                  </span>
+                </label>
+              </div>
+
+              <label class="checkbox-row" for="sensitive-checkbox">
+                <input type="checkbox" id="sensitive-checkbox" name="sensitiveGroup" checked>
+                <span>Prioritize protections for asthma, infants, or sensitive lungs</span>
+              </label>
+            </fieldset>
+
+            <!-- 3. Air Quality / Smog Severity -->
+            <fieldset class="form-group">
+              <legend class="group-label">3. Air Quality / Smog Severity</legend>
+              <div class="severity-grid" id="severity-options">
+                <label class="severity-card severity-good">
+                  <input type="radio" name="severity" value="good">
+                  <span class="severity-card-body">
+                    <span class="severity-header">
+                      <span class="severity-name">Good</span>
+                      <span class="severity-aqi">AQI 0–50</span>
+                    </span>
+                    <span class="severity-tag">Low Risk</span>
+                  </span>
+                </label>
+
+                <label class="severity-card severity-moderate">
+                  <input type="radio" name="severity" value="moderate">
+                  <span class="severity-card-body">
+                    <span class="severity-header">
+                      <span class="severity-name">Moderate</span>
+                      <span class="severity-aqi">AQI 51–100</span>
+                    </span>
+                    <span class="severity-tag">Watch Sensitive</span>
+                  </span>
+                </label>
+
+                <label class="severity-card severity-poor">
+                  <input type="radio" name="severity" value="poor" checked>
+                  <span class="severity-card-body">
+                    <span class="severity-header">
+                      <span class="severity-name">Poor / Smog</span>
+                      <span class="severity-aqi">AQI 101–200</span>
+                    </span>
+                    <span class="severity-tag">Smog Alert</span>
+                  </span>
+                </label>
+
+                <label class="severity-card severity-severe">
+                  <input type="radio" name="severity" value="severe">
+                  <span class="severity-card-body">
+                    <span class="severity-header">
+                      <span class="severity-name">Severe</span>
+                      <span class="severity-aqi">AQI 250–400+</span>
+                    </span>
+                    <span class="severity-tag">Hazardous Smog</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" id="generate-btn" class="primary-btn">
+              Generate Tailored Plan
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <section class="results-panel" id="results-section" aria-live="polite" aria-busy="false" aria-labelledby="results-heading">
+        <div class="summary-card" id="summary-card">
+          <div class="summary-top">
+            <div class="summary-badges">
+              <span class="severity-pill" id="result-severity-badge">Poor / Smog • AQI 101–200</span>
+              <span class="mode-pill" id="result-mode-badge">Demo / Fallback Mode</span>
+            </div>
+            <div class="summary-actions no-print">
+              <button type="button" id="copy-plan-btn" class="secondary-btn">Copy Plan</button>
+              <button type="button" id="print-plan-btn" class="secondary-btn">Print</button>
+            </div>
+          </div>
+
+          <h2 id="results-heading" class="results-headline">Loading your action plan…</h2>
+          <p id="result-summary-text" class="results-summary"></p>
+          <p id="result-mode-note" class="mode-note"></p>
+
+          <div class="context-grid">
+            <div class="callout-box callout-ventilation">
+              <h3>Ventilation &amp; Stepping Out Window</h3>
+              <p id="result-ventilation"></p>
+            </div>
+            <div class="callout-box callout-local">
+              <h3>Local Winter Smog Context</h3>
+              <p id="result-location-context"></p>
+            </div>
+          </div>
+
+          <div class="progress-bar-row no-print">
+            <span id="checklist-progress-text" class="progress-text">0 of 0 actions completed today</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="checklist-progress-fill"></div>
+            </div>
+          </div>
+          <p id="action-feedback" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+
+        <nav class="category-tabs no-print" aria-label="Filter recommendation categories">
+          <button type="button" class="tab-btn is-active" data-filter="all" aria-pressed="true" aria-controls="sections-container">
+            All Guidance
+          </button>
+          <button type="button" class="tab-btn" data-filter="routines" aria-pressed="false" aria-controls="sections-container">
+            Daily Routines
+          </button>
+          <button type="button" class="tab-btn" data-filter="indoor" aria-pressed="false" aria-controls="sections-container">
+            Indoor Air Hacks
+          </button>
+          <button type="button" class="tab-btn" data-filter="sustainable" aria-pressed="false" aria-controls="sections-container">
+            Sustainable Alternatives
+          </button>
+        </nav>
+
+        <div id="sections-container" class="sections-stack">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Urban Air Quality Assistant</strong> — Built for PromptWars Challenge 6.
+        Educational guidance only; during severe smog alerts, follow official local public-health and medical advisories.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./engine.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

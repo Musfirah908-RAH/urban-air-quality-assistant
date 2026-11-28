@@ -1,0 +1,399 @@
+{
+  "scenarioPresets": [
+    {
+      "id": "severe-smog-family",
+      "label": "Severe Winter Smog — Family (AQI 250–400+)",
+      "shortLabel": "Severe Smog: Family",
+      "description": "High-PM2.5 winter inversion alert for households with children or elderly adults.",
+      "location": "Lahore",
+      "profile": "family",
+      "severity": "severe",
+      "sensitiveGroup": true
+    },
+    {
+      "id": "severe-smog-commuter",
+      "label": "Severe Winter Smog — Commuter (AQI 250–400+)",
+      "shortLabel": "Severe Smog: Commuter",
+      "description": "Morning/evening rush-hour smog episode for daily transit or road commuters.",
+      "location": "Delhi",
+      "profile": "commuter",
+      "severity": "severe",
+      "sensitiveGroup": true
+    }
+  ],
+  "cityPresets": [
+    {
+      "id": "lahore",
+      "name": "Lahore",
+      "country": "Pakistan",
+      "winterContext": "Dense winter temperature inversions trap vehicle exhaust, brick-kiln/industrial emissions, and regional crop-residue smoke close to ground level."
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "country": "India",
+      "winterContext": "Calm winter winds and nocturnal inversions amplify PM2.5 from traffic corridors, construction dust, and seasonal biomass burning."
+    },
+    {
+      "id": "beijing",
+      "name": "Beijing",
+      "country": "China",
+      "winterContext": "Cold regional air masses and winter heating cycles can trigger multi-day haze episodes with elevated fine particulate matter."
+    },
+    {
+      "id": "los-angeles",
+      "name": "Los Angeles",
+      "country": "USA",
+      "winterContext": "Basin topography and coastal inversions trap freeway NO2 and fine particulates during calm, cool winter mornings."
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "country": "UK",
+      "winterContext": "Winter high-pressure spells concentrate road traffic particulates and domestic wood-stove smoke inside street canyons."
+    },
+    {
+      "id": "mexico-city",
+      "name": "Mexico City",
+      "country": "Mexico",
+      "winterContext": "High-altitude valley inversions lock morning commuter emissions and ozone precursors under a cool air lid until midday."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "family",
+      "label": "Family (Children / Elderly)",
+      "shortLabel": "Family",
+      "description": "Households caring for infants, school-age kids, or older adults with higher respiratory sensitivity."
+    },
+    {
+      "id": "commuter",
+      "label": "Daily Commuter",
+      "shortLabel": "Commuter",
+      "description": "People traveling regularly via transit, bike, foot, or car during peak morning and evening hours."
+    },
+    {
+      "id": "wfh",
+      "label": "Work-from-Home",
+      "shortLabel": "Work from Home",
+      "description": "Remote workers spending most of the day indoors where cooking, ventilation timing, and room air matter most."
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor Exercise / Active",
+      "shortLabel": "Outdoor Active",
+      "description": "Runners, walkers, and outdoor workers whose higher breathing rate multiplies inhaled particulate dose."
+    }
+  ],
+  "severities": [
+    {
+      "id": "good",
+      "label": "Good",
+      "aqiRange": "AQI 0–50",
+      "badgeText": "Low Risk",
+      "summary": "Clean air conditions. Ideal window to cross-ventilate stale indoor air and maintain low-emission daily habits.",
+      "ventilationWindow": "Open cross-windows freely for 20–30 minutes morning and afternoon to refresh indoor CO2."
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate",
+      "aqiRange": "AQI 51–100",
+      "badgeText": "Watch Sensitive Groups",
+      "summary": "Acceptable air for most people, though roadside spikes and indoor cooking fumes can add up quickly during cool mornings.",
+      "ventilationWindow": "Ventilate briefly between 13:00 and 16:00 when daytime warmth lifts the inversion layer; avoid rush-hour windows."
+    },
+    {
+      "id": "poor",
+      "label": "Poor / Smog",
+      "aqiRange": "AQI 101–200",
+      "badgeText": "Unhealthy / Smog Alert",
+      "summary": "Elevated PM2.5 and winter smog. Minimize outdoor exertion, seal drafts, and run indoor filtration.",
+      "ventilationWindow": "Keep windows closed during morning/night peaks; limit fresh-air purge to 10–15 minutes mid-afternoon only if haze visibly clears."
+    },
+    {
+      "id": "severe",
+      "label": "Severe",
+      "aqiRange": "AQI 250–400+",
+      "badgeText": "Hazardous Winter Smog",
+      "summary": "Severe winter smog episode (AQI 250–400+). Stay indoors with sealed rooms, active air cleaning, and zero unnecessary outdoor trips.",
+      "ventilationWindow": "Keep exterior windows and doors sealed all day; rely on recirculated filtered air and spot kitchen/bath exhaust only while cooking."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "routine-flush-good",
+      "category": "routines",
+      "title": "Cross-ventilate while outdoor air is crisp",
+      "action": "Open windows on opposite sides of your home for 20–30 minutes today to replace stale indoor air and lower CO2.",
+      "timingOrEffort": "Morning or mid-afternoon • 20 min",
+      "whyThisHelps": "Indoor CO2, VOCs, and cooking aerosols accumulate overnight; flushing during clean outdoor hours resets baseline indoor air quality without drawing in smog.",
+      "profiles": ["family", "commuter", "wfh", "outdoor"],
+      "severities": ["good"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "routine-midday-window",
+      "category": "routines",
+      "title": "Shift outdoor errands to the mid-afternoon inversion break",
+      "action": "Schedule walks, school pickups, or grocery runs between 13:00 and 16:00 instead of early dawn or after sunset.",
+      "timingOrEffort": "13:00–16:00 window • Daily",
+      "whyThisHelps": "Winter sunlight warms the ground and lifts the cold thermal inversion lid, dispersing trapped PM2.5 and cutting inhaled particle dose by 30–50% versus dawn.",
+      "profiles": ["family", "wfh", "outdoor", "commuter"],
+      "severities": ["moderate", "poor"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "routine-lockdown-indoors",
+      "category": "routines",
+      "title": "Move children's play and elderly walks indoors during AQI 250–400+ peaks",
+      "action": "Pause outdoor recess, evening walks, and non-essential errands until local AQI drops below 150; arrange tele-work or remote school check-ins where possible.",
+      "timingOrEffort": "All day • High priority",
+      "whyThisHelps": "Children inhale more air per kilogram of body weight and older adults face heightened cardiovascular stress from PM2.5; staying indoors sharply reduces acute lung inflammation.",
+      "profiles": ["family", "wfh", "outdoor"],
+      "severities": ["severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "routine-mask-commute",
+      "category": "routines",
+      "title": "Wear a fit-checked N95 / FFP2 respirator whenever stepping outside",
+      "action": "Use a snug N95, KN95, or FFP2 mask with a tight nose-wire seal on commutes, school runs, and transit platforms; replace if damp or gray.",
+      "timingOrEffort": "All outdoor transit • Low cost",
+      "whyThisHelps": "Cloth and loose surgical masks allow 50–80% of fine PM2.5 to leak around the cheeks, whereas a sealed N95/FFP2 filters over 95% of toxic winter smog particles.",
+      "profiles": ["commuter", "family", "outdoor", "wfh"],
+      "severities": ["poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "routine-route-buffer",
+      "category": "routines",
+      "title": "Take parallel side streets away from arterial traffic lanes",
+      "action": "Walk, wait, or cycle one block parallel to main highways and bus corridors rather than along curb-side exhaust lanes.",
+      "timingOrEffort": "Every commute • Free",
+      "whyThisHelps": "Ultrafine tailpipe particles and NO2 concentrations drop sharply within 50–100 meters of busy lanes, reducing direct commuter exposure without adding much travel time.",
+      "profiles": ["commuter", "outdoor", "family"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "routine-recirculate-car",
+      "category": "routines",
+      "title": "Switch vehicle cabin air to Recirculate in congested traffic",
+      "action": "Keep car windows rolled up and set climate control to 'Recirculate' behind idling vehicles or smoky intersections, briefly refreshing on open stretches.",
+      "timingOrEffort": "In traffic • Instant",
+      "whyThisHelps": "Drawing outside air directly behind idling engines pulls concentrated exhaust into the cabin; recirculation through a clean cabin filter lowers in-car PM2.5 exposure.",
+      "profiles": ["commuter", "family"],
+      "severities": ["moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "routine-low-smoke-cooking",
+      "category": "routines",
+      "title": "Use covered, low-smoke cooking methods on smog days",
+      "action": "Boil, steam, or pressure-cook with pot lids on instead of high-heat pan-frying or charring while windows are sealed.",
+      "timingOrEffort": "Meal prep • Daily",
+      "whyThisHelps": "Unvented high-heat frying creates indoor PM2.5 spikes matching severe outdoor smog; lidded steaming and pressure cooking slash indoor particle release.",
+      "profiles": ["family", "wfh", "commuter"],
+      "severities": ["moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "routine-indoor-workout",
+      "category": "routines",
+      "title": "Replace high-intensity outdoor runs with indoor filtered workouts",
+      "action": "Move tempo runs, interval training, and sports practice indoors to a filtered room; keep unavoidable outdoor trips at a slow pace.",
+      "timingOrEffort": "Exercise hours • High impact",
+      "whyThisHelps": "Vigorous exertion increases minute ventilation 5–10x and shifts breathing from nose to mouth, driving fine PM2.5 deep into the lower respiratory tract.",
+      "profiles": ["outdoor", "commuter"],
+      "severities": ["poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "routine-moderate-exercise",
+      "category": "routines",
+      "title": "Time outdoor workouts after 11:00 and choose greenways away from roads",
+      "action": "Run in parks or tree-lined paths after morning rush hour and ease pace immediately if you feel throat irritation or visible haze.",
+      "timingOrEffort": "Mid-day • 30–45 min",
+      "whyThisHelps": "Skipping rush-hour tailpipe peaks and moderating breathing depth limits total inhaled particulate dose while keeping daily activity safe.",
+      "profiles": ["outdoor", "wfh"],
+      "severities": ["good", "moderate"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "routine-wfh-posture-breaks",
+      "category": "routines",
+      "title": "Take hourly indoor stretch breaks and keep airways hydrated",
+      "action": "Stand, move for 5 minutes every hour, and drink warm water or unsweetened tea while staying inside sealed winter rooms.",
+      "timingOrEffort": "Hourly • 5 min",
+      "whyThisHelps": "Heated, sealed winter rooms dry out nasal passages; steady hydration keeps airway mucus barriers working to trap and clear fine inhaled irritants.",
+      "profiles": ["wfh", "family", "commuter"],
+      "severities": ["good", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "indoor-seal-gaps",
+      "category": "indoor",
+      "title": "Seal drafty window frames and exterior door sweeps",
+      "action": "Apply inexpensive foam weatherstripping along loose window sashes and press rolled damp or heavy towels across exterior door bottoms during winter inversions.",
+      "timingOrEffort": "15 min setup • Low cost",
+      "whyThisHelps": "Even with latches closed, cold-weather pressure differences pull outdoor smog through millimeter gaps; sealing primary drafts cuts indoor PM2.5 infiltration by 30–60%.",
+      "profiles": ["family", "wfh", "commuter", "outdoor"],
+      "severities": ["poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "indoor-diy-corsi-rosenthal",
+      "category": "indoor",
+      "title": "Assemble a low-cost DIY box-fan MERV-13 air cleaner",
+      "action": "Tape 1 to 4 pleated MERV-13 (or HEPA-grade) furnace filters onto the intake side of a standard box fan to purify your bedroom or main living space.",
+      "timingOrEffort": "20 min DIY • Low cost",
+      "whyThisHelps": "MERV-13 filter media captures fine PM2.5 smog particles at a fraction of commercial purifier cost, steadily dropping room particle counts within an hour.",
+      "profiles": ["family", "wfh", "commuter", "outdoor"],
+      "severities": ["moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "indoor-clean-room-zone",
+      "category": "indoor",
+      "title": "Set up one sealed 'Clean Air Sanctuary' room for sleep and vulnerable members",
+      "action": "Keep doors shut in one primary bedroom, run your purifier or DIY filter continuously, and prohibit candles, sprays, or smoking inside.",
+      "timingOrEffort": "Overnight • High priority",
+      "whyThisHelps": "Concentrating filtration in one sealed room protects 8+ sleep hours, giving children's and elderly residents' lungs critical overnight recovery from daytime smog.",
+      "profiles": ["family", "wfh", "outdoor", "commuter"],
+      "severities": ["poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "indoor-damp-mop",
+      "category": "indoor",
+      "title": "Damp-mop floors and wet-wipe desks instead of dry sweeping",
+      "action": "Use a damp microfiber cloth or wet mop every 1–2 days rather than dry brooms or feather dusters.",
+      "timingOrEffort": "10 min • Free",
+      "whyThisHelps": "Settled winter soot holds fine particulates and trace metals; dry sweeping resuspends them directly into breathing height, while damp wiping removes them permanently.",
+      "profiles": ["family", "wfh", "commuter", "outdoor"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "indoor-kitchen-exhaust",
+      "category": "indoor",
+      "title": "Run kitchen hood exhaust before lighting the stove",
+      "action": "Switch on your range hood (or bathroom/kitchen exhaust fan) 2 minutes before cooking and keep it running 10 minutes after turning burners off.",
+      "timingOrEffort": "During cooking • Free",
+      "whyThisHelps": "Gas burners and hot cooking oils emit NO2, CO, and ultrafine particles indoors; early spot extraction captures pollutants before they diffuse into bedrooms.",
+      "profiles": ["family", "wfh", "commuter", "outdoor"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "indoor-no-incense-smoke",
+      "category": "indoor",
+      "title": "Eliminate indoor combustion sources (incense, candles, coils)",
+      "action": "Pause scented candles, incense sticks, mosquito coils, and indoor smoking whenever outdoor air is moderate to severe.",
+      "timingOrEffort": "Immediate • Free",
+      "whyThisHelps": "Inside sealed winter homes, even one candle or incense stick can push indoor PM2.5 into hazardous ranges and trap smoke indoors for hours.",
+      "profiles": ["family", "wfh", "commuter", "outdoor"],
+      "severities": ["moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "indoor-entryway-decon",
+      "category": "indoor",
+      "title": "Keep outdoor shoes and smoky coats at the entryway threshold",
+      "action": "Leave shoes on an entrance mat, hang outer jackets near the door, and wash face and hands right after commuting.",
+      "timingOrEffort": "2 min on arrival • Free",
+      "whyThisHelps": "Road dust, brake wear, and settled smog soot cling to shoes and outerwear; containing them at the entry stops tracked-in particulate pollution.",
+      "profiles": ["commuter", "family", "outdoor"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "indoor-desk-airflow",
+      "category": "indoor",
+      "title": "Position your desk 1–2 meters inward from street-facing windows",
+      "action": "Keep worktables away from unsealed window glass and inspect HVAC or purifier pre-filters monthly for dark soot buildup.",
+      "timingOrEffort": "One-time setup • Free",
+      "whyThisHelps": "Cold exterior windows create downward drafts that pull infiltrated street pollutants right across desk height; moving slightly inward cuts steady daytime exposure.",
+      "profiles": ["wfh"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "sustainable-no-burning",
+      "category": "sustainable",
+      "title": "Compost or bag yard leaves—never burn garden or household waste",
+      "action": "Avoid open burning of dry leaves, cardboard, wood scraps, or trash in winter; use municipal green-waste pickup or backyard mulch piles.",
+      "timingOrEffort": "Weekly • Zero cost",
+      "whyThisHelps": "Open low-temperature burning releases dense black carbon and toxic smoke directly at street level, immediately worsening neighborhood winter smog inversions.",
+      "profiles": ["family", "wfh", "commuter", "outdoor"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "sustainable-trip-chaining",
+      "category": "sustainable",
+      "title": "Batch errands into one trip, carpool, or ride rail/metro",
+      "action": "Combine school drop-offs and groceries into a single warm-engine loop, share rides with neighbors, or switch short car trips to metro/bus.",
+      "timingOrEffort": "Weekly planning • Saves fuel",
+      "whyThisHelps": "Cold winter engine starts emit disproportionately high unburned hydrocarbons and PM2.5 per kilometer; eliminating short solo cold-start trips cuts community exhaust.",
+      "profiles": ["commuter", "family", "outdoor"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "sustainable-electric-kettle-induction",
+      "category": "sustainable",
+      "title": "Favor electric kettles, slow cookers, or induction over open gas",
+      "action": "Heat tea water in an electric kettle and use electric rice cookers or induction burners instead of open gas flames when practical.",
+      "timingOrEffort": "Daily • Low effort",
+      "whyThisHelps": "Electric appliances eliminate indoor combustion byproducts like NO2 and formaldehyde while lowering neighborhood fossil-gas demand.",
+      "profiles": ["wfh", "family", "commuter"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "sustainable-idle-free",
+      "category": "sustainable",
+      "title": "Keep school gates and pickup curbs idle-free ('Turn Key Off')",
+      "action": "Switch off your vehicle engine whenever stopped for more than 30 seconds at school gates, crossings, or curbs, and invite carpool parents to join.",
+      "timingOrEffort": "Every stop • Saves fuel",
+      "whyThisHelps": "Idling engines outside schools create concentrated PM2.5 and NO2 plumes directly at children's breathing height while wasting fuel.",
+      "profiles": ["family", "commuter"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "sustainable-remote-smog-days",
+      "category": "sustainable",
+      "title": "Coordinate remote work or off-peak shifts on severe smog days",
+      "action": "Work from home when possible or shift travel outside 07:30–10:00 and 17:00–20:00 rush hours when AQI climbs past 150.",
+      "timingOrEffort": "Smog days • High impact",
+      "whyThisHelps": "Each avoided peak-hour trip removes tailpipe exhaust and brake/tire particulates from congested corridors while sparing commuters from heavy roadside pollution.",
+      "profiles": ["wfh", "commuter"],
+      "severities": ["moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    },
+    {
+      "id": "sustainable-clean-heating",
+      "category": "sustainable",
+      "title": "Layer clothing and retain passive heat instead of biomass or wood stoves",
+      "action": "Wear warm indoor layers, draw heavy curtains at dusk to trap heat, and avoid burning wood, coal, or unvented kerosene for space heating.",
+      "timingOrEffort": "Evening habit • Saves energy",
+      "whyThisHelps": "Residential solid-fuel burning is a leading source of winter PM2.5 both inside homes and across neighborhoods; passive insulation cuts emissions and energy costs.",
+      "profiles": ["family", "wfh", "outdoor", "commuter"],
+      "severities": ["good", "moderate", "poor", "severe"],
+      "sensitiveBoost": true
+    },
+    {
+      "id": "sustainable-community-alert",
+      "category": "sustainable",
+      "title": "Share daily AQI forecasts and clean-air checklists with local groups",
+      "action": "Post morning AQI levels, mask reminders, and no-burn alerts in your neighborhood, school parent, or running-club chat.",
+      "timingOrEffort": "2 min • Community impact",
+      "whyThisHelps": "Coordinated neighborhood habits—carpooling, postponing group outdoor drills, and stopping leaf burning—multiply exposure reduction across the entire block.",
+      "profiles": ["family", "commuter", "wfh", "outdoor"],
+      "severities": ["moderate", "poor", "severe"],
+      "sensitiveBoost": false
+    }
+  ]
+}
