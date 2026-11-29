@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
@@ -56,7 +57,8 @@ class UrbanAirHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self._send_security_headers()
         self.end_headers()
-        self.wfile.write(encoded)
+        if self.command != "HEAD":
+            self.wfile.write(encoded)
 
     def _serve_static(self, raw_path: str) -> None:
         decoded_path = unquote(raw_path)
@@ -95,9 +97,10 @@ class UrbanAirHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self._send_security_headers()
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":
+            self.wfile.write(data)
 
-    def do_GET(self) -> None:  # noqa: N802
+    def _handle_get_or_head(self) -> None:
         try:
             parsed = urlparse(self.path)
             if parsed.path == "/api/health":
@@ -132,6 +135,12 @@ class UrbanAirHandler(BaseHTTPRequestHandler):
         except Exception:
             self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Internal server error."})
 
+    def do_GET(self) -> None:  # noqa: N802
+        self._handle_get_or_head()
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._handle_get_or_head()
+
     def do_POST(self) -> None:  # noqa: N802
         try:
             parsed = urlparse(self.path)
@@ -162,7 +171,7 @@ class UrbanAirHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Internal server error."})
 
 
-def create_server(host: str = "127.0.0.1", port: int = 8000, quiet: bool = False) -> ThreadingHTTPServer:
+def create_server(host: str = "0.0.0.0", port: int = 8000, quiet: bool = False) -> ThreadingHTTPServer:
     """Create a configured ThreadingHTTPServer instance."""
     httpd = ThreadingHTTPServer((host, port), UrbanAirHandler)
     httpd.quiet = quiet  # type: ignore[attr-defined]
@@ -171,21 +180,21 @@ def create_server(host: str = "127.0.0.1", port: int = 8000, quiet: bool = False
 
 def main() -> None:
     """Run the Urban Air Quality Assistant web server."""
-    port_str = get_config_value("PORT", "8000")
+    raw_port = os.environ.get("PORT") or get_config_value("PORT", "8000")
     try:
-        port = int(port_str)
-    except ValueError:
+        port = int(str(raw_port))
+    except (TypeError, ValueError):
         port = 8000
 
-    host = get_config_value("HOST", "127.0.0.1")
+    host = os.environ.get("HOST") or get_config_value("HOST", "0.0.0.0")
     httpd = create_server(host=host, port=port)
     has_key = bool(get_config_value("GEMINI_API_KEY", ""))
     mode_label = "Live GenAI Mode + offline fallback" if has_key else "Demo / Fallback Mode"
-    print(f"Urban Air Quality Assistant running at http://{host}:{port} ({mode_label})")
+    print(f"Urban Air Quality Assistant running at http://{host}:{port} ({mode_label})", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\nShutting down server.")
+        print("\nShutting down server.", flush=True)
     finally:
         httpd.server_close()
 
